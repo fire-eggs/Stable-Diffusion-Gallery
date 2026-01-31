@@ -9,6 +9,7 @@ import json
 import hashlib
 import shutil
 import re
+import logging
 from datetime import datetime
 from pathlib import Path
 from PIL import Image
@@ -17,6 +18,9 @@ from flask import Flask, render_template, request, jsonify, send_from_directory,
 
 app = Flask(__name__)
 app.secret_key = 'your-secret-key-change-this'
+# KBR turn off logging
+log = logging.getLogger('werkzeug')
+log.setLevel(logging.ERROR)
 
 # Configuration
 UPLOAD_FOLDER = 'gallery_images'
@@ -2007,4 +2011,4 @@ def edit_image(image_id):
 
 
 if __name__ == '__main__':
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    app.run(debug=False, host='0.0.0.0', port=5000)
