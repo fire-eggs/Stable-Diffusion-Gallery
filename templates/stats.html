@@ -75,7 +75,7 @@
                     </div>
                     <div class="card-body">
                         {% if stats.tags %}
-                            {% for tag, count in stats.tags.items()[:10] %}
+                            {% for tag, count in stats.tags.items() %}
                                 <div class="d-flex justify-content-between align-items-center mb-2">
                                     <span>{{ tag }}</span>
                                     <div class="d-flex align-items-center">

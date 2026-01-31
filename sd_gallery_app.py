@@ -1944,7 +1944,7 @@ def stats():
         'total_images': total_images,
         'total_size_mb': round(total_size / (1024 * 1024), 2),
         'models': dict(sorted(models.items(), key=lambda x: x[1], reverse=True)),
-        'tags': dict(sorted(tags.items(), key=lambda x: x[1], reverse=True)),
+        'tags': dict(sorted(tags.items(), key=lambda x: x[1], reverse=True)[:10]),
         'avg_file_size_mb': round((total_size / total_images) / (1024 * 1024), 2) if total_images > 0 else 0,
         'metadata_sources': metadata_sources
     }
