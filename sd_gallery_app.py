@@ -1557,8 +1557,12 @@ def upload_image():
                 failed_uploads += 1
                 continue
 
+            # When upload.html browses for directory, need to strip the directory path away
+            # When upload.html browses for files, this will have no negative impact
+            _, onlyfilename = os.path.split(file.filename)
+
             # Create a temporary file to process
-            temp_path = os.path.join(UPLOAD_FOLDER, 'temp_' + file.filename)
+            temp_path = os.path.join(UPLOAD_FOLDER, 'temp_' + onlyfilename)
 
             try:
                 file.save(temp_path)
@@ -1588,7 +1592,7 @@ def upload_image():
 
                 # Create final filename (timestamp + original name to avoid conflicts)
                 timestamp = datetime.now().strftime('%Y%m%d_%H%M%S_%f')[:-3]  # Include microseconds for uniqueness
-                final_filename = f"{timestamp}_{file.filename}"
+                final_filename = f"{timestamp}_{onlyfilename}"
                 final_path = os.path.join(UPLOAD_FOLDER, final_filename)
 
                 # Move file to final location
@@ -1610,7 +1614,7 @@ def upload_image():
                 # Create database entry
                 image_data = {
                     'filename': final_filename,
-                    'original_filename': file.filename,
+                    'original_filename': onlyfilename,
                     'upload_date': datetime.now().isoformat(),
                     'model_name': final_model_name,
                     'content_tags': content_tags,
