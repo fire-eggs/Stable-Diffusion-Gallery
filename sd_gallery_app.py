@@ -1495,6 +1495,24 @@ def get_image(filename):
     """Serve image files"""
     return send_from_directory(UPLOAD_FOLDER, filename)
 
+@app.route('/image-detail2')
+def image_detail2():
+    image_id = int(request.args.get('image_id', 1).strip())
+    model_filter = request.args.get('model', '').strip()
+    tag_filter = request.args.get('tag', '').strip()
+    search_term = request.args.get('search', '').strip()
+    page = int(request.args.get('page', 1))
+    per_page = int(request.args.get('per_page', 30))  # Default 30 images per page
+
+    db = load_database()
+
+    if 0 <= image_id < len(db):
+        image = db[image_id]
+        return render_template('image_detail.html', image=image, image_id=image_id, current_model=model_filter, current_tag=tag_filter, current_search=search_term, curpage=page)
+    else:
+        flash('Image not found', 'error')
+        return redirect(url_for('index'))
+
 
 @app.route('/image-detail/<int:image_id>')
 def image_detail(image_id):

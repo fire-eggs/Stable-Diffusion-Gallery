@@ -139,7 +139,7 @@
             <div class="d-flex justify-content-between mt-2">
               <small class="text-muted">{{ image.upload_date[:10] }}</small>
               <div>
-                <a href="{{ url_for('image_detail', image_id=global_index) }}" class="btn btn-sm btn-outline-primary" title="View">
+                <a href="{{ url_for('image_detail2', image_id=global_index, model=current_model, tag=current_tag, search=current_search, page=page ) }}" class="btn btn-sm btn-outline-primary" title="View">
                   <i class="fas fa-eye"></i>
                 </a>
                 <a href="{{ url_for('edit_image', image_id=global_index) }}" class="btn btn-sm btn-outline-success" title="Edit">
